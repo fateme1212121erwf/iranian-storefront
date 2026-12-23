@@ -1,0 +1,6 @@
+{
+  "name": "IRANIAN | ایرانیان",
+  "description": "فروشگاه آنلاین پوشاک و استایل مردانه لوکس ایرانیان با اتاق پرو مجازی تعاملی و کلکسیون ست‌های پیشنهادی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #191B1D;
+  --color-graphite: #34383A;
+  --color-ivory: #E8E1D5;
+  --color-ivory-soft: #F3EFE7;
+  --color-bronze: #A98760;
+  --color-bronze-light: #C4A57E;
+  --color-bronze-dark: #856746;
+  --color-stone: #89857D;
+
+  --font-sans: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  --font-display: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  --font-latin: "Cormorant Garamond", "Georgia", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #191B1D;
+    color: #E8E1D5;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.tabular-nums-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle luxury architectural grain overlay for dark and light editorial planes */
+.surface-charcoal-gradient {
+  background:
+    radial-gradient(ellipse 68% 45% at 22% 14%, rgba(169, 135, 96, 0.11) 0%, transparent 70%),
+    linear-gradient(155deg, #16181A 0%, #222528 52%, #141618 100%);
+}
+
+.surface-graphite-gradient {
+  background:
+    radial-gradient(ellipse 60% 42% at 80% 10%, rgba(169, 135, 96, 0.09) 0%, transparent 65%),
+    linear-gradient(160deg, #25282B 0%, #323638 55%, #1E2123 100%);
+}
+
+.surface-runway-obsidian {
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 0%, rgba(169, 135, 96, 0.12) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 35% at 12% 85%, rgba(52, 56, 58, 0.45) 0%, transparent 70%),
+    linear-gradient(180deg, #131517 0%, #1C1F22 50%, #141618 100%);
+}
+
+.surface-ivory-gradient {
+  background:
+    radial-gradient(ellipse 50% 40% at 18% 15%, rgba(169, 135, 96, 0.08) 0%, transparent 68%),
+    linear-gradient(175deg, #EFEAE0 0%, #E8E1D5 55%, #DED5C6 100%);
+}
+
+.surface-ivory-soft-gradient {
+  background: linear-gradient(180deg, #F5F1E9 0%, #ECE6DA 100%);
+}
+
+.bronze-hairline {
+  border-color: rgba(169, 135, 96, 0.32);
+}
+
+.bronze-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(169, 135, 96, 0.55) 50%, transparent 100%);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #191B1D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #484B4E;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A98760;
+}
+
+/* Smooth reveal animation respecting reduced motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
